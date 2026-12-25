@@ -30,9 +30,8 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           mkdir -p Formula
-          curl -fsSL --retry 3 \
-            https://raw.githubusercontent.com/sailomon/camoai/main/Formula/camoai.rb \
-            -o Formula/camoai.rb
+          gh api -H "Accept: application/vnd.github.raw" \
+            repos/sailomon/camoai/contents/Formula/camoai.rb > Formula/camoai.rb
           ruby -c Formula/camoai.rb
           if git diff --quiet -- Formula/camoai.rb; then
             echo "Formula is already up to date"
